@@ -23,18 +23,18 @@ public class HunterEntityRegistry {
     public static final DeferredRegister.Entities ENTITIES_REGISTRY = DeferredRegister.createEntities(HuntersReturn.MODID);
 
 
-    public static final DeferredHolder<EntityType<?>, EntityType<Hunter>> HUNTERILLAGER = ENTITIES_REGISTRY.registerEntityType("hunter", Hunter::new, MobCategory.MONSTER, (builder) -> builder.sized(0.6F, 1.95F).passengerAttachments(2.0F).ridingOffset(-0.6F).clientTrackingRange(8).notInPeaceful());
+    public static final DeferredHolder<EntityType<?>, EntityType<Hunter>> HUNTER_ILLAGER = ENTITIES_REGISTRY.registerEntityType("hunter", Hunter::new, MobCategory.MONSTER, (builder) -> builder.sized(0.6F, 1.95F).passengerAttachments(2.0F).ridingOffset(-0.6F).clientTrackingRange(8).notInPeaceful());
     public static final DeferredHolder<EntityType<?>, EntityType<Boomerang>> BOOMERANG = ENTITIES_REGISTRY.registerEntityType("boomerang", Boomerang::new, MobCategory.MISC, (builder) -> builder.sized(0.4F, 0.4F).clientTrackingRange(4).updateInterval(20));
 
 
 	@SubscribeEvent
 	public static void registerEntityAttribute(EntityAttributeCreationEvent event) {
-		event.put(HUNTERILLAGER.get(), Hunter.createAttributes().build());
+        event.put(HUNTER_ILLAGER.get(), Hunter.createAttributes().build());
 	}
 
     @SubscribeEvent
     public static void registerEntitySpawn(RegisterSpawnPlacementsEvent event) {
-        event.register(HunterEntityRegistry.HUNTERILLAGER.get(), SpawnPlacementTypes.NO_RESTRICTIONS, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Monster::checkMonsterSpawnRules, RegisterSpawnPlacementsEvent.Operation.REPLACE);
+        event.register(HunterEntityRegistry.HUNTER_ILLAGER.get(), SpawnPlacementTypes.NO_RESTRICTIONS, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Monster::checkMonsterSpawnRules, RegisterSpawnPlacementsEvent.Operation.REPLACE);
     }
 
     private static ResourceKey<EntityType<?>> prefix(String path) {

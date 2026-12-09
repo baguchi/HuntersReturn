@@ -2,9 +2,6 @@ package baguchi.hunters_return.client;
 
 import baguchi.hunters_return.client.model.HunterModel;
 import baguchi.hunters_return.client.model.OldHunterModel;
-import baguchi.hunters_return.client.render.BoomerangRender;
-import baguchi.hunters_return.client.render.HunterRender;
-import baguchi.hunters_return.init.HunterEntityRegistry;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
@@ -13,11 +10,6 @@ import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 
 @EventBusSubscriber(modid = baguchi.hunters_return.HuntersReturn.MODID, value = Dist.CLIENT)
 public class HunterRenderingRegistry {
-    @SubscribeEvent
-    public static void registerEntityRenders(EntityRenderersEvent.RegisterRenderers event) {
-        event.registerEntityRenderer(HunterEntityRegistry.HUNTERILLAGER.get(), HunterRender::new);
-        event.registerEntityRenderer(HunterEntityRegistry.BOOMERANG.get(), BoomerangRender::new);
-    }
 
     @SubscribeEvent
     public static void registerLayerDefinition(EntityRenderersEvent.RegisterLayerDefinitions event) {

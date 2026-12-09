@@ -7,7 +7,6 @@ import net.minecraft.client.animation.KeyframeAnimation;
 import net.minecraft.client.model.AnimationUtils;
 import net.minecraft.client.model.HumanoidModel;
 import net.minecraft.client.model.geom.ModelPart;
-import net.minecraft.util.Mth;
 import net.minecraft.world.entity.HumanoidArm;
 import net.minecraft.world.entity.monster.illager.AbstractIllager;
 
@@ -139,8 +138,8 @@ public class NewHunterModel<T extends HunterRenderState> extends HunterModel<T> 
 
         this.rightEye.visible = !entityIn.sleep && !(0 > Math.sin(f3 * 0.05F) + Math.sin(f3 * 0.13F) + Math.sin(f3 * 0.7F) + 2.55F);
         this.leftEye.visible = !entityIn.sleep && !(0 > Math.sin(f3 * 0.05F) + Math.sin(f3 * 0.13F) + Math.sin(f3 * 0.7F) + 2.55F);
-        this.rightEye.x -= (Mth.clamp((entityIn.eyeRot % 360 - 180) / 90F, 0.0F, 0.5F));
-        this.leftEye.x -= (Mth.clamp((entityIn.eyeRot % 360 - 180) / 90F, -0.5F, 0.0F));
+        this.rightEye.x -= (Math.clamp((entityIn.eyeRot % 360 - 180) / 90F, 0.0F, 0.5F));
+        this.leftEye.x -= (Math.clamp((entityIn.eyeRot % 360 - 180) / 90F, -0.5F, 0.0F));
         if (!entityIn.mouthItem.isEmpty()) {
             this.nose.xRot = -0.5F;
         }

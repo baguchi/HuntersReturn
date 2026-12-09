@@ -1,12 +1,14 @@
 package baguchi.hunters_return;
 
 import baguchi.hunters_return.api.HunterVariant;
+import baguchi.hunters_return.client.HunterEntityRenderer;
 import baguchi.hunters_return.data.resources.registries.HunterVariants;
 import baguchi.hunters_return.init.HunterEntityDatas;
 import baguchi.hunters_return.init.HunterEntityRegistry;
 import baguchi.hunters_return.init.HunterItems;
 import baguchi.hunters_return.init.HunterSounds;
 import net.minecraft.resources.Identifier;
+import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
@@ -22,7 +24,7 @@ public class HuntersReturn {
 	public static final String MODID = "hunters_return";
 	public static final Logger LOGGER = LogManager.getLogger();
 
-	public HuntersReturn(ModContainer modContainer, IEventBus modEventBus) {
+	public HuntersReturn(ModContainer modContainer, Dist dist, IEventBus modEventBus) {
 		// Register the setup method for modloading
 		modEventBus.addListener(this::setup);
 		modEventBus.addListener(NewDatapackRegistryEvent.class, event -> event.worldRegistry(HunterVariants.HUNTER_VARIANT_KEY, HunterVariant.DIRECT_CODEC, HunterVariant.DIRECT_CODEC));
@@ -32,6 +34,9 @@ public class HuntersReturn {
 		HunterItems.ITEM_REGISTRY.register(modEventBus);
         HunterItems.ITEM_REGISTRY.addAlias(HuntersReturn.locate("spawnegg_hunter"), HuntersReturn.locate("hunter_spawn_egg"));
 		HunterSounds.SOUND_EVENTS.register(modEventBus);
+		if (dist.isClient()) {
+			HunterEntityRenderer.ENTITIES_RENDER_REGISTRY.register(modEventBus);
+		}
 
 		modContainer.registerConfig(ModConfig.Type.LOCAL, HunterConfig.COMMON_SPEC);
 		modContainer.registerConfig(ModConfig.Type.CLIENT, HunterConfig.CLIENT_SPEC);

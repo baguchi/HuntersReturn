@@ -29,7 +29,7 @@ import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSet;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.entity.EntityTypeTest;
 import net.minecraft.world.level.storage.ValueInput;
@@ -168,7 +168,7 @@ public class Boomerang extends Projectile {
         super.onHitBlock(result);
         BlockPos pos = result.getBlockPos();
         BlockState state = this.level().getBlockState(pos);
-        SoundType soundType = state.getSoundType(this.level(), pos, this);
+        BlockSoundSet blockSoundSet = state.getSounds(this.level(), pos, this);
         ItemStack itemstack = this.getWeaponItem();
         Entity entity = getOwner();
         Vec3 movement = this.getDeltaMovement();
@@ -193,9 +193,9 @@ public class Boomerang extends Projectile {
                 }
                 direction = new Vec3i(direction.getX() == 0 ? 1 : direction.getX(), direction.getY() == 0 ? 1 : direction.getY(), direction.getZ() == 0 ? 1 : direction.getZ());
                 this.setDeltaMovement(movement.multiply(new Vec3(direction.getX(), direction.getY(), direction.getZ())).scale(0.91F + this.getBounceLevel() * 0.01F));
-                this.playSound(SoundEvents.WOOD_STEP, 0.5F, 1.0F);
+                this.playSound(SoundEvents.WOOD.stepSound().get(), 0.5F, 1.0F);
                 if (!isReturning()) {
-                    this.level().playSound(null, getX(), getY(), getZ(), soundType.getHitSound(), SoundSource.BLOCKS, soundType.getVolume(), soundType.getPitch());
+                    this.level().playSound(null, getX(), getY(), getZ(), blockSoundSet.hitSound().get(), SoundSource.BLOCKS, blockSoundSet.volume(), blockSoundSet.pitch());
                 }
             }
         }
