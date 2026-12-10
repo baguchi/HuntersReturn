@@ -1,6 +1,6 @@
 package baguchi.hunters_return.init;
 
-import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.sounds.SoundEvent;
 import net.neoforged.neoforge.registries.DeferredRegister;
@@ -8,7 +8,7 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 import java.util.function.Supplier;
 
 public final class HunterSounds {
-	public static final DeferredRegister<SoundEvent> SOUND_EVENTS = DeferredRegister.create(BuiltInRegistries.SOUND_EVENT, baguchi.hunters_return.HuntersReturn.MODID);
+	public static final DeferredRegister<SoundEvent> SOUND_EVENTS = DeferredRegister.create(Registries.SOUND_EVENT, baguchi.hunters_return.HuntersReturn.MODID);
 
 	public static final Supplier<SoundEvent> HUNTER_ILLAGER_IDLE = createEvent("mob.hunterillager.idle");
 	public static final Supplier<SoundEvent> HUNTER_ILLAGER_HURT = createEvent("mob.hunterillager.hurt");
