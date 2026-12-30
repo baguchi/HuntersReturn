@@ -181,8 +181,7 @@ public class Boomerang extends Projectile {
 
             if (movement.length() < 0.35F && movement.y <= 0) {
                 if (!isReturning() && entity != null) {
-                        this.level().playSound(null, entity.blockPosition(), SoundEvents.TRIDENT_RETURN, SoundSource.PLAYERS, 1.0F, 1.0F);
-                        setReturning(true);
+                    setReturning(true);
                 }
             } else {
                 Vec3i direction = result.getDirection().getUnitVec3i();
