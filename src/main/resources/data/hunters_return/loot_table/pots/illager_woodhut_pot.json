@@ -21,13 +21,13 @@
         {
           "type": "item",
           "name": "minecraft:emerald",
-          "weight": 10,
+          "weight": 5,
           "functions": [
             {
               "function": "minecraft:set_count",
               "count": {
                 "min": 3,
-                "max": 5
+                "max": 6
               }
             }
           ]
