@@ -146,6 +146,7 @@ public class MiniCrossBowAttackGoal<T extends net.minecraft.world.entity.Mob & C
             } else if (this.crossbowState == CrossbowState.READY_TO_ATTACK_SECOND && flag) {
                 this.attackDelay--;
                 if (this.attackDelay == 0) {
+                    this.attackDelay = 4;
                     this.performSecondCrossbowAttack(this.mob, hand2, 1.2F);
                     this.crossbowState = MiniCrossBowAttackGoal.CrossbowState.UNCHARGED;
                 }
