@@ -130,7 +130,6 @@ public class Boomerang extends Projectile {
         }
         if (returnToOwner && !isReturning() && getOwner() != null)
             if (shouldReturnToThrower()) {
-                this.level().playSound(null, shooter.blockPosition(), SoundEvents.TRIDENT_RETURN, SoundSource.PLAYERS, 1.0F, 1.0F);
                 Vec3 motion = getDeltaMovement();
                 double motionX = motion.x;
                 double motionY = motion.y;
@@ -139,7 +138,6 @@ public class Boomerang extends Projectile {
                 motionZ = -motionZ;
                 setDeltaMovement(motionX, motionY, motionZ);
                 if (!isReturning()) {
-                    this.level().playSound(null, shooter.blockPosition(), SoundEvents.TRIDENT_RETURN, SoundSource.PLAYERS, 1.0F, 1.0F);
                     setReturning(true);
                 }
             } else {
@@ -152,7 +150,6 @@ public class Boomerang extends Projectile {
                 setDeltaMovement(motionX, motionY, motionZ);
                 if (!isReturning() &&
                         shooter != null) {
-                    this.level().playSound(null, shooter.blockPosition(), SoundEvents.TRIDENT_RETURN, SoundSource.PLAYERS, 1.0F, 1.0F);
                     setReturning(true);
                 }
             }
@@ -321,9 +318,6 @@ public class Boomerang extends Projectile {
             Entity entity = getOwner();
             if (!isReturning()) {
                 if (this.flyTick >= RETURN_TICK && entity != null) {
-                    if (returningLevel > 0) {
-                        this.level().playSound(null, entity.blockPosition(), SoundEvents.TRIDENT_RETURN, SoundSource.PLAYERS, 1.0F, 1.0F);
-                    }
                     setReturning(true);
                 }
             }
